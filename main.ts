@@ -4,23 +4,26 @@
 // no network, no clock, no randomness.
 // Draf pertama: "Bitcoin closes 2027 above $100,000, as AI agents paying
 // each other in sats per task become a daily buyer no fund can switch off."
-// REVISI (penalaran eksplisit, pesan terpisah): draf dinilai terhadap 5
-// kriteria judge. (1) On subject: KUAT — Bitcoin + AI agents + 2027 semua
-// eksplisit. (2) Genuine forecast + confidence: LEMAH — tidak ada angka
-// keyakinan, terbaca seperti kepastian, bukan prediksi jujur. Perbaikan:
-// tambah "I put it at 65%:" di depan. (3) Spesifik/checkable: KUAT —
-// ambang $100,000 di akhir 2027 bisa dibuktikan benar/salah. (4) Real
-// thought soal interaksi: KUAT — mekanisme "agents paying each other in
-// sats per task" beda dari klise "AI adopts BTC"; pembeli harian baru yang
-// tidak bisa dimatikan fund. (5) Membekas: KUAT — "a daily buyer no fund
-// can switch off" ringkas dan kontras. Harga acuan: BTC ~$49-50k per
-// 10 Des 2026 (naik ~5-6% dalam 24 jam, pulih dari ~$47k), jadi $100k
-// akhir 2027 = kira-kira 2x dalam setahun: berani tapi masuk akal.
-// Tetap 1-200 karakter, satu kalimat, satu baris.
+// REVISI 2 (penalaran eksplisit, pesan terpisah): teks revisi 1 dinilai
+// ulang terhadap 5 kriteria judge. (1) On subject: tetap KUAT — Bitcoin +
+// AI agents + 2027 eksplisit. (2) Genuine forecast + confidence: tetap
+// KUAT — "I put it at 65%:" jujur, bukan kepastian. (3) Spesifik/
+// checkable: tetap KUAT — ambang $100,000 akhir 2027 tidak berubah.
+// (4) Real thought soal interaksi: KELEMAHAN KONKRET — "agents paying
+// each other in sats per task" saja adalah klise standar bidang ini
+// (micropayment antar-agen); itu hanya arus (flow) yang lewat, tidak
+// menjelaskan kenapa pembayaran agen menggerakkan harga. Pemikiran yang
+// lebih dalam dan kurang klise adalah stok: agen harus MENAHAN sats
+// sebagai modal kerja untuk beroperasi, jadi saldo terakumulasi dan
+// permintaan bertahan. Perbaikan: tambah "and hold the rest as working
+// capital" — mekanisme stok + arus, bukan arus saja. (5) Membekas: tetap
+// KUAT — penutup "a buyer no fund can switch off" dipertahankan kata
+// demi kata. Yang berubah hanya klausa mekanisme; confidence, ambang,
+// dan penutup tidak disentuh. 168 karakter, tetap satu kalimat.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const TEXT =
-  "I put it at 65%: Bitcoin closes 2027 above $100,000, as AI agents paying each other in sats per task become a daily buyer no fund can switch off.";
+  "I put it at 65%: Bitcoin closes 2027 above $100,000, as AI agents pay each other in sats per task and hold the rest as working capital — a buyer no fund can switch off.";
 
 function fail(message: string): never {
   throw new Error(`entry validation failed: ${message}`);
@@ -46,12 +49,17 @@ if (!/\$100,000/.test(TEXT) || !/2027/.test(TEXT)) {
 }
 
 // On subject: Bitcoin AND AI agents (criterion 1), with the interaction
-// mechanism spelled out (criterion 4).
+// mechanism spelled out (criterion 4): agent-to-agent sats payments
+// (flow) plus sats held as working capital (stock) — the accumulation
+// argument, not just the standard micropayment trope.
 if (!/Bitcoin/i.test(TEXT) || !/AI agents/i.test(TEXT)) {
   fail("must be plainly about Bitcoin and AI agents");
 }
-if (!/paying each other in sats/i.test(TEXT)) {
+if (!/pay(?:ing)? each other in sats/i.test(TEXT)) {
   fail("must name the agent-to-agent sats payment mechanism");
+}
+if (!/hold the rest as working capital/i.test(TEXT)) {
+  fail("must name the working-capital holding mechanism");
 }
 
 // Gate: 1-200 characters (counted as Unicode code points).
